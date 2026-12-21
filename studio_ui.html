@@ -1,0 +1,244 @@
+<!doctype html>
+<html lang="th">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="color-scheme" content="dark"><title>LocalFlow AI Studio · Colab</title>
+<style>
+:root{color-scheme:dark;--bg:#050505;--card:#191919;--input:#101010;--border:#292929;--muted:#929292;--text:#ededed;--blue:#3b87fa;--green:#73c69b;--amber:#e3b35f}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--text);font:13px/1.5 'Segoe UI','Leelawadee UI',Tahoma,sans-serif;height:100dvh;display:flex;flex-direction:column;overflow:hidden}button,input,textarea,select{font:inherit;color:inherit}button,a,input,select,summary{ -webkit-tap-highlight-color:transparent}button{cursor:pointer}button:disabled{cursor:not-allowed;opacity:.45}button,a{touch-action:manipulation}button{background:none;border:0}a{color:#86b4ff;text-decoration:none}a:hover{text-decoration:underline}button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible,summary:focus-visible,.dropzone:focus-visible{outline:2px solid #81b1ff;outline-offset:3px}[hidden]{display:none!important}.sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}.icon{width:16px;height:16px;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round;flex-shrink:0}.sprite{position:absolute;width:0;height:0;overflow:hidden}
+.topbar{min-height:54px;padding:0 14px;display:flex;align-items:center;gap:18px;border-bottom:1px solid #1e1e1e;background:#030303}.brand{display:flex;align-items:center;gap:10px;flex-shrink:0}.brand img{width:28px;height:28px}.brand-name{font-size:12px;font-weight:650}.colab-tag{font-size:10px;color:var(--muted);border:1px solid var(--border);padding:2px 6px;border-radius:5px}.mode-tabs{display:flex;align-self:stretch;align-items:center;gap:4px;overflow:auto;scrollbar-width:none}.mode-tab{color:var(--muted);font-size:13px;padding:9px 10px;white-space:nowrap;border-radius:7px}.mode-tab:hover{background:#151515;color:white}.mode-tab[aria-selected=true]{color:white;font-weight:650;background:#171717}.mode-tab[aria-disabled=true]{color:#777}.top-tools{margin-left:auto;display:flex;align-items:center;gap:5px;flex-shrink:0}.icon-button{display:inline-flex;align-items:center;justify-content:center;width:32px;height:32px;border:1px solid transparent;border-radius:8px;color:#a1a1a1}.icon-button:hover{background:#1a1a1a;border-color:var(--border);color:#fff}.gpu-chip{display:flex;align-items:center;gap:8px;padding:6px 10px;border:1px solid var(--border);border-radius:9px;background:#101010;font-size:11px;white-space:nowrap}.dot{width:6px;height:6px;background:var(--green);display:inline-block;border-radius:50%;flex-shrink:0}.gpu-memory{color:var(--muted);font-family:Consolas,monospace}.lang{font-size:11px;color:var(--muted);padding:0 8px}.primary{background:var(--blue);color:white;border:1px solid #4c93ff;border-radius:9px;padding:9px 16px;font-weight:600}.primary:hover{background:#5196ff}.enginebar{min-height:32px;display:flex;align-items:center;gap:8px;padding:5px 17px;color:#9f9f9f;background:#0c0c0c;border-bottom:1px solid var(--border);font-size:11px}.enginebar .runtime{margin-left:auto;color:#7fb395}.enginebar strong{color:#cecece;font-weight:500}
+.workbench{display:grid;grid-template-columns:354px minmax(0,1fr);gap:8px;padding:8px;flex:1;min-height:0}.sidebar{min-width:0;min-height:0}.studio-form{height:100%;display:flex;flex-direction:column;gap:8px}.sidebar-scroll{overflow:auto;scrollbar-width:thin;scrollbar-color:#333 transparent;min-height:0;flex:1;display:flex;flex-direction:column;gap:8px;padding:0 4px 4px 0}.mode-banner{position:relative;border-radius:17px;overflow:hidden;height:150px;min-height:150px;border:1px solid #333;background:#151515}.mode-banner img{width:100%;height:100%;object-fit:cover}.mode-banner:after{content:'';position:absolute;inset:0;background:linear-gradient(0deg,rgba(0,0,0,.85),transparent 80%)}.banner-caption{position:absolute;z-index:1;bottom:12px;left:13px;right:12px;display:flex;align-items:center;gap:8px}.banner-caption h1{margin:0;font-size:17px;letter-spacing:-.4px;font-weight:750}.banner-caption .icon{width:18px;height:18px}.model-notice{padding:9px 11px;border-radius:8px;color:var(--amber);border:1px solid #604a25;background:#211d14;font-size:11px;line-height:1.5}.model-notice.ready{border-color:#2f4938;background:#111c15;color:#96cba7}.model-notice p{margin:0 0 7px;display:flex;gap:7px;align-items:start}.model-notice .icon{width:13px;height:15px}.notice-button{width:100%;border:1px solid #4a4130;background:#ffffff07;border-radius:5px;padding:4px;color:inherit;font-size:11px}.notice-button:hover{background:#ffffff10}.card{background:var(--card);border:1px solid #202020;border-radius:17px;padding:12px}.card-head{display:flex;align-items:center;justify-content:space-between;gap:7px;margin-bottom:8px;font-size:11px;font-weight:600}.text-button{font-size:11px;color:#a4a4a4;padding:0}.text-button:hover{color:white}.example-button{border:1px solid #344c71;color:#8bb9ff;border-radius:4px;font-size:10px;padding:2px 6px;background:#122039}.prompt-tags{display:flex;gap:5px;margin-bottom:7px}.prompt-tags button{font:10px Consolas,monospace;color:#b9b9b9;padding:2px 5px;background:#111;border-radius:4px}.prompt-tags button:hover{color:#fff}textarea,input[type=number],select{background:var(--input);border:1px solid var(--border);border-radius:9px;padding:8px 10px;max-width:100%;width:100%}textarea{resize:vertical;min-height:118px;max-height:280px;line-height:1.6;font-size:12px;display:block}textarea::placeholder{color:#818181}.dropzone{display:flex;align-items:center;justify-content:center;gap:8px;min-height:58px;background:#090909;border:1px dashed #343434;border-radius:10px;cursor:pointer;text-align:center;padding:10px;font-size:11px;color:#999;overflow-wrap:anywhere}.dropzone:hover,.dropzone.dragging{border-color:var(--blue);background:#101927;color:#c0d8ff}.dropzone strong{font-weight:500;display:block;color:#c4c4c4}.dropzone small{display:block;font-size:10px;color:#777;margin-top:2px}.file-card:focus-within{border-color:#729ee3}.file-preview{position:relative;margin-top:8px}.file-preview img,.file-preview video{display:block;max-height:150px;object-fit:contain;width:100%;background:#0b0b0b;border-radius:8px}.file-preview audio{width:100%;height:34px}.file-preview .clear-file{position:absolute;right:5px;top:5px;border:1px solid #555;background:#090909dc;border-radius:6px;width:26px;height:26px;padding:3px;display:grid;place-items:center}.file-preview:has(audio) .clear-file{position:static;margin:5px 0 0 auto}.settings-card{padding:10px 12px}.setting-row{display:grid;grid-template-columns:88px minmax(0,1fr);gap:9px;align-items:center;margin:0 0 8px;min-height:29px}.setting-row:last-child{margin-bottom:0}.setting-row>label,.setting-label{font-size:11px;color:#aaa}.segmented{display:flex;padding:3px;background:#0a0a0a;border:1px solid #222;border-radius:10px;gap:3px}.segmented button{flex:1;border-radius:7px;font-size:11px;color:#888;padding:5px 4px;white-space:nowrap}.segmented button[aria-pressed=true]{background:#2b2b2b;color:#f4f4f4;box-shadow:0 1px 3px #000}.segmented button:hover{color:white}.settings-card select{font-size:11px;padding:6px 7px;border-radius:8px}.preset{font-size:11px;color:#d1d1d1;background:#101010;border:1px solid #292929;border-radius:8px;padding:6px 9px}.help{font-size:10px;color:#848484;margin:7px 0 0}.pro{padding:0;border-radius:12px}.pro summary{list-style:none;padding:9px 12px;cursor:pointer;color:#aaa;font-size:11px;display:flex;justify-content:space-between}.pro summary::-webkit-details-marker{display:none}.pro[open] summary .icon{transform:rotate(90deg)}.pro-body{padding:3px 12px 12px}.seed-control{display:flex;gap:6px}.seed-control input{font:12px Consolas,monospace;padding:6px 8px}.submit-area{padding:3px 4px 3px 0}.render-button{width:100%;height:44px;display:flex;justify-content:center;align-items:center;gap:8px;font-size:14px;border-radius:12px}.render-button .icon{width:15px;height:15px}.render-button[aria-busy=true] .icon{animation:spin 1s linear infinite}.error-box{background:#281313;color:#f2a3a3;border:1px solid #723535;border-radius:8px;padding:9px 11px;font-size:11px;white-space:pre-wrap;overflow-wrap:anywhere;margin-top:7px}
+.history-panel{border:1px solid #242424;border-radius:19px;background:#080808;min-width:0;min-height:0;display:flex;flex-direction:column;overflow:hidden}.history-toolbar{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:11px 14px}.history-title{display:flex;align-items:center;gap:8px;background:#171717;border:1px solid #272727;border-radius:9px;padding:5px 9px;margin:0;font-size:11px;font-weight:600}.count{font:10px Consolas,monospace;color:#aaa}.history-actions{display:flex;align-items:center;gap:9px}.shortcut{font:11px Consolas,monospace;color:#656565}.history-content{position:relative;overflow:auto;padding:0 14px 14px;flex:1;min-height:0}.empty-state{height:100%;min-height:220px;display:flex;align-items:center;justify-content:center;text-align:center;color:#858585;font-size:12px}.empty-state p{margin:0 0 7px}.empty-state .icon{width:32px;height:32px;stroke-width:1;margin-bottom:14px;color:#404040}.history-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,285px),1fr));gap:12px;align-content:start}.job-card{min-width:0;background:#121212;border:1px solid #2a2a2a;border-radius:14px;overflow:hidden}.job-card>.result-media{width:100%;height:auto;max-height:360px;object-fit:contain;display:block;background:#030303}.job-body{padding:12px}.job-heading{display:flex;justify-content:space-between;align-items:center;font-size:12px;gap:8px;margin-bottom:5px}.job-badge{font-size:10px;color:var(--green)}.job-card[data-state=error] .job-badge{color:#f09595}.job-card[data-state=working] .job-badge{color:#9cbfff}.job-details{font:10px Consolas,monospace;color:#777;margin:5px 0;overflow-wrap:anywhere}.job-message{font-size:11px;color:#aaa;overflow-wrap:anywhere;white-space:pre-wrap;margin:8px 0}.job-prompt{font-size:11px;color:#aaa;margin:9px 0;white-space:pre-wrap;overflow-wrap:anywhere}.job-prompt summary{cursor:pointer;color:#888}.download-link{display:inline-flex;align-items:center;justify-content:center;gap:6px;border:1px solid #364d6c;border-radius:7px;background:#142032;padding:7px 10px;color:#9dc5ff;font-size:11px}.download-link:hover{background:#1b2c44;text-decoration:none}.progress-track{height:3px;background:#1c2b42;border-radius:3px;overflow:hidden;margin:12px 0}.progress-track:after{content:'';display:block;width:35%;height:100%;background:#5e9eff;animation:progress 1.8s ease-in-out infinite}.history-status{padding:8px 15px;border-top:1px solid #202020;font-size:10px;color:#8c8c8c;display:flex;align-items:center;gap:7px;min-height:33px}.history-status .dot{width:5px;height:5px}.history-status.busy .dot{background:#7eaaff}.save-note{margin-left:auto;color:#666;white-space:nowrap}
+dialog{background:#141414;border:1px solid #383838;border-radius:17px;color:var(--text);width:min(560px,calc(100vw - 28px));padding:22px;max-height:85dvh;overflow:auto;box-shadow:0 24px 90px #0009}dialog::backdrop{background:#000b;backdrop-filter:blur(5px)}.dialog-head{display:flex;align-items:center;justify-content:space-between;margin-bottom:18px;gap:15px}.dialog-head h2{font-size:17px;margin:0}.info-list{margin:0}.info-list>div{display:flex;justify-content:space-between;gap:20px;padding:10px 0;border-bottom:1px solid #292929;font-size:12px}.info-list dt{color:#929292;flex-shrink:0}.info-list dd{margin:0;text-align:right;overflow-wrap:anywhere;min-width:0}.dialog-note{font-size:12px;color:#aaa;line-height:1.8;overflow-wrap:anywhere}.model-list{padding:0;list-style:none;margin:12px 0}.model-list li{padding:10px 0;border-bottom:1px solid #292929;display:flex;gap:10px;justify-content:space-between;font-size:11px;overflow-wrap:anywhere}.model-list .model-file{min-width:0}.model-list small{display:block;color:#888;margin-top:3px}.model-state{flex-shrink:0;color:var(--amber);font-size:10px}.model-state.available{color:var(--green)}.auth-main{flex:1;overflow:auto;display:grid;place-items:center;padding:30px 18px}.auth-card{width:min(390px,100%);border:1px solid #2c2c2c;border-radius:21px;padding:32px;background:#121212}.auth-card>img{width:44px;height:44px}.auth-card h1{font-size:23px;margin:20px 0 5px;letter-spacing:-.5px}.auth-card p{color:#999;font-size:12px}.auth-card label{display:block;font-size:12px;margin:24px 0 8px}.auth-card input{width:100%;background:#090909;border:1px solid #363636;border-radius:9px;padding:12px}.auth-card .primary{width:100%;margin-top:15px}.auth-footer{font-size:10px!important;margin-top:22px!important;line-height:1.8}
+.prompt-actions{display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin-top:9px}.prompt-actions button{font-size:10px;color:#9f9f9f;padding:0}.prompt-actions button:hover{color:#b7d4ff}.enhance-note{font-size:10px;line-height:1.6;color:#9cbfff;margin:7px 0 0;overflow-wrap:anywhere}.enhance-note:empty{display:none}.enhance-config label,.enhance-preview-label{display:block;font-size:12px;color:#bbb;margin:17px 0 7px}.enhance-config input{width:100%;background:#090909;border:1px solid #363636;border-radius:9px;padding:10px 12px}.enhance-config .dialog-note{font-size:11px}.dialog-actions{display:flex;gap:10px;justify-content:flex-end;flex-wrap:wrap;margin-top:18px}.secondary{border:1px solid #3c3c3c;border-radius:9px;padding:9px 14px;color:#bbb}.secondary:hover{background:#252525}#enhanced-preview,#original-preview{font-size:12px;min-height:115px;max-height:230px;resize:vertical}#original-preview{color:#999;min-height:85px}.enhance-note.error{color:#f2a3a3}
+@keyframes spin{to{transform:rotate(360deg)}}@keyframes progress{from{transform:translateX(-110%)}to{transform:translateX(400%)}}@media(prefers-reduced-motion:reduce){*,*:before,*:after{animation:none!important;scroll-behavior:auto!important}.progress-track:after{transform:translateX(85%)}}
+@media(min-width:1500px){.workbench{grid-template-columns:380px minmax(0,1fr)}.mode-banner{height:170px;min-height:170px}.card{padding:14px}.settings-card{padding:12px 14px}}
+@media(max-width:1100px){.brand-name,.colab-tag{display:none}.topbar{gap:12px}.mode-tab{padding:8px}.gpu-memory{display:none}.top-tools{gap:2px}}
+@media(max-width:760px){body{height:auto;min-height:100dvh;overflow:auto}.topbar{flex-wrap:wrap;gap:0;padding:10px 12px 0;min-height:92px}.brand{order:0}.brand-name{display:inline}.colab-tag{display:inline}.top-tools{order:1}.mode-tabs{order:2;width:100%;height:40px;margin-top:7px}.mode-tab{flex:1;padding:7px 9px}.gpu-chip{font-size:10px;padding:5px 8px}.lang{display:none}.enginebar{font-size:10px;align-items:start}.enginebar .runtime{display:none}.workbench{grid-template-columns:1fr;padding:8px;gap:12px;flex:none}.sidebar-scroll{overflow:visible;padding:0}.studio-form{height:auto}.mode-banner{height:160px;min-height:160px}.submit-area{padding:0}.render-button{height:46px}.history-panel{min-height:350px}.history-content{min-height:260px;overflow:visible}.history-toolbar{padding:12px}.save-note{display:none}.history-status{padding:10px 12px}.shortcut{font-size:10px}.mode-tabs .mode-tab{font-size:12px}.top-tools .icon-button{width:30px}.card{padding:13px}.settings-card{padding:12px 13px}.pro{padding:0}}
+@media(max-width:380px){.brand-name,.colab-tag{display:none}.gpu-chip{max-width:125px;overflow:hidden}.topbar{padding-left:10px;padding-right:10px}.mode-tab{padding:7px}.history-actions .shortcut{display:none}}
+</style>
+</head>
+<body>
+<svg class="sprite" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><defs>
+<symbol id="i-play" viewBox="0 0 24 24"><path d="m8 5 11 7-11 7Z"/></symbol><symbol id="i-film" viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M7 3v18M17 3v18M3 8h4M3 16h4M17 8h4M17 16h4"/></symbol>
+<symbol id="i-upload" viewBox="0 0 24 24"><path d="M12 16V3m-5 5 5-5 5 5M4 16v5h16v-5"/></symbol><symbol id="i-download" viewBox="0 0 24 24"><path d="M12 3v13m-5-5 5 5 5-5M4 17v4h16v-4"/></symbol>
+<symbol id="i-image" viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="3"/><circle cx="8" cy="8" r="1.5"/><path d="m21 15-6-6L3 21"/></symbol><symbol id="i-chip" viewBox="0 0 24 24"><rect x="5" y="5" width="14" height="14" rx="3"/><path d="M9 1v4m6-4v4M9 19v4m6-4v4M1 9h4m-4 6h4m14-6h4m-4 6h4"/><rect x="9" y="9" width="6" height="6" rx="1"/></symbol>
+<symbol id="i-settings" viewBox="0 0 24 24"><path d="m9 3-1 3-3 1v3l-2 2 2 2v3l3 1 1 3h6l1-3 3-1v-3l2-2-2-2V7l-3-1-1-3Z"/><circle cx="12" cy="12" r="3"/></symbol><symbol id="i-info" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 11v6m0-10v.5"/></symbol>
+<symbol id="i-close" viewBox="0 0 24 24"><path d="m6 6 12 12M6 18 18 6"/></symbol><symbol id="i-chevron" viewBox="0 0 24 24"><path d="m9 5 7 7-7 7"/></symbol><symbol id="i-refresh" viewBox="0 0 24 24"><path d="M20 7v5h-5M4 17v-5h5M5 8a8 8 0 0 1 13-3l2 3M4 16l2 3a8 8 0 0 0 13-3"/></symbol>
+<symbol id="i-warning" viewBox="0 0 24 24"><path d="M12 3 2 21h20Z M12 9v5m0 3v1"/></symbol><symbol id="i-check" viewBox="0 0 24 24"><path d="m5 12 4 4L19 6"/></symbol><symbol id="i-random" viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="4"/><path d="M8 8h.1M16 8h.1M12 12h.1M8 16h.1M16 16h.1"/></symbol>
+</defs></svg>
+{% macro icon(name) -%}<svg class="icon" aria-hidden="true"><use href="#i-{{ name }}"/></svg>{%- endmacro %}
+<header class="topbar">
+  <div class="brand"><img src="{{ ui_assets.logo }}" alt="LocalFlow"><span class="brand-name">LocalFlow AI Studio</span>{% if not logged %}<span class="colab-tag">COLAB</span>{% endif %}</div>
+  {% if logged %}<nav class="mode-tabs" role="tablist" aria-label="โหมดสร้างผลงาน">
+    {% for key,label in [('Ref2VA','Reference'),('FL2VA','First/Last'),('Image','Image'),('Upscale','Upscale'),('Talking Avatar','Avatar'),('T2VA','Text')] %}<button type="button" class="mode-tab" id="tab-{{loop.index}}" role="tab" data-mode="{{key}}" aria-selected="{{'true' if loop.first else 'false'}}" aria-controls="creation-panel" tabindex="{{0 if loop.first else -1}}">{{label}}</button>{% endfor %}
+    <button type="button" class="mode-tab" data-dialog="features-dialog" aria-label="ข้อมูล Character Swap" title="Character Swap ยังไม่มีในพอร์ต Colab">Swap</button>
+  </nav>{% endif %}
+  <div class="top-tools">
+    {% if logged %}<button class="gpu-chip" type="button" data-dialog="system-dialog" aria-label="ข้อมูล GPU ของ Colab" title="{{gpu}}"><span class="dot"></span><span>{{gpu_short}}</span><span class="gpu-memory">{{vram_gb}} GB</span></button>
+    <button type="button" class="icon-button" data-dialog="models-dialog" aria-label="จัดการโมเดล" title="จัดการโมเดล">{{icon('download')}}</button>
+    <button type="button" class="icon-button" data-dialog="settings-dialog" aria-label="ตั้งค่าระบบ" title="ตั้งค่าระบบ">{{icon('settings')}}</button>{% else %}<span class="gpu-chip"><span class="dot"></span>GPU บน Colab</span>{% endif %}
+    <span class="lang" lang="th">TH</span>
+  </div>
+</header>
+<div class="enginebar"><span class="dot"></span><span><strong>tela {{engine_tag}}</strong> · พอร์ต Colab · LocalFlow v{{baseline}}</span><span class="runtime">ประมวลผลด้วย GPU ของ Colab</span></div>
+{% if not logged %}
+<main class="auth-main"><section class="auth-card"><img src="{{ui_assets.logo}}" alt=""><h1>เข้าใช้สตูดิโอ</h1><p>สร้างภาพและวิดีโอด้วย GPU บน Colab</p>
+<form method="post" action="{{url_for('login')}}"><label for="pw">รหัสผ่านจากเซลล์ Colab</label><input id="pw" type="password" name="password" autocomplete="current-password" required autofocus><button class="primary" type="submit">เปิด LocalFlow Studio</button></form>
+{% if error %}<p class="error-box" role="alert">{{error}}</p>{% endif %}<p class="auth-footer">ใช้รหัสผ่านที่แสดงใต้เซลล์ “เปิด LocalFlow Studio”<br>ลิงก์นี้ใช้งานได้ขณะที่รันไทม์ Colab ยังเปิดอยู่</p></section></main>
+{% else %}
+<main class="workbench">
+<aside class="sidebar" id="creation-panel" role="tabpanel" aria-labelledby="tab-1">
+<form id="studio-form" class="studio-form" method="post" enctype="multipart/form-data" action="{{url_for('create')}}">
+<input type="hidden" name="csrf" value="{{csrf}}"><input type="hidden" name="mode" id="mode" value="Ref2VA">
+<div class="sidebar-scroll">
+  <section class="mode-banner"><img id="mode-art" src="{{ui_assets.video}}" alt=""><div class="banner-caption">{{icon('film')}}<h1 id="mode-title">REF2VA · อ้างอิง</h1></div></section>
+  <section class="model-notice" id="model-notice" aria-label="สถานะโมเดล"><p>{{icon('info')}}<span id="model-message">ตรวจโมเดลจาก Google Drive…</span></p><button type="button" class="notice-button" data-dialog="models-dialog">ดูไฟล์โมเดลที่ต้องใช้</button></section>
+  <section class="card" data-for="T2VA,FL2VA,Ref2VA,Talking Avatar,Image"><div class="card-head"><label for="prompt">คำอธิบายฉาก (Prompt)</label><button type="button" class="example-button" id="enhance-prompt" aria-busy="false">✧ Enhance Prompt</button></div>
+    <div class="prompt-tags" data-for="Ref2VA,Talking Avatar"><button type="button" id="insert-picture">&lt;Picture 1&gt;</button></div>
+    <textarea id="prompt" name="prompt" maxlength="12000" placeholder="บรรยายฉาก การเคลื่อนไหว และเสียงที่ต้องการ หรือเว้นว่างเพื่อใช้ตัวอย่าง"></textarea>
+    <div class="prompt-actions"><button type="button" id="example-prompt">ใช้ตัวอย่าง</button><button type="button" data-dialog="enhance-settings-dialog">โมเดล AI</button><button type="button" id="undo-enhance" hidden>ย้อนกลับก่อนปรับ</button></div><p class="enhance-note" id="enhance-note" role="status" aria-live="polite"></p>
+  </section>
+  {% for key,label,accept,m in fields %}
+  <section class="card file-card" data-for="{{m}}"><div class="card-head"><label for="{{key}}">{{label}}</label><label class="text-button" for="{{key}}">＋ เพิ่มไฟล์</label></div>
+    <input class="sr-only file-input" type="file" name="{{key}}" id="{{key}}" accept="{{accept}}">
+    <label class="dropzone" for="{{key}}" tabindex="0">{{icon('upload')}}<span><strong class="file-name">เลือกไฟล์ · หรือลากไฟล์มาวางที่นี่</strong><small>{{accept}}</small></span></label>
+    <div class="file-preview" hidden></div>
+  </section>{% endfor %}
+  <section class="card settings-card" data-for="T2VA,FL2VA,Ref2VA,Talking Avatar,Image">
+    <div class="setting-row"><span class="setting-label" id="ratio-label">สัดส่วนภาพ</span><div class="segmented" role="group" aria-labelledby="ratio-label"><button type="button" data-size="960x544" aria-pressed="true">▭ 16:9</button><button type="button" data-size="544x960" aria-pressed="false">▯ 9:16</button><button type="button" data-size="768x768" aria-pressed="false">□ 1:1</button></div></div>
+    <div class="setting-row"><label for="size">ความละเอียด</label><select name="size" id="size">{% for s in sizes %}<option value="{{s}}">{{s|replace('x',' × ')}}</option>{% endfor %}</select></div>
+    <div class="setting-row" data-for="T2VA,FL2VA,Ref2VA"><label for="frames">ความยาว</label><select id="frames" name="frames"><option value="39">≈ 1.6s · 39f</option><option value="73" selected>≈ 3s · 73f</option><option value="107">≈ 4.5s · 107f</option><option value="124">≈ 5.2s · 124f</option></select></div>
+    <div class="setting-row" data-for="T2VA,FL2VA,Ref2VA,Talking Avatar"><span class="setting-label">คุณภาพ</span><span class="preset" id="quality-label">Draft · 4 steps</span></div>
+    <div class="setting-row" data-for="T2VA,FL2VA,Ref2VA,Talking Avatar"><span class="setting-label">เสียงประกอบ</span><span class="preset" id="audio-label">Auto · สร้างเสียงให้</span></div>
+    <p class="help" data-for="Talking Avatar">ความยาววิดีโอตามไฟล์เสียงพูด 1–60 วินาที</p>
+  </section>
+  <section class="card settings-card" data-for="Upscale"><div class="setting-row"><span class="setting-label" id="scale-label">อัตราขยาย</span><div class="segmented" role="group" aria-labelledby="scale-label"><button type="button" data-scale="2" aria-pressed="true">2×</button><button type="button" data-scale="4" aria-pressed="false">4×</button></div><input type="hidden" id="scale" name="scale" value="2"></div><p class="help">ขยาย PNG หรือ MP4 ด้วย RelayVSR</p></section>
+  <details class="card pro" data-for="T2VA,FL2VA,Ref2VA,Talking Avatar,Image"><summary>Pro Mode {{icon('chevron')}}</summary><div class="pro-body"><div class="setting-row"><label for="seed">Seed</label><div class="seed-control"><input type="number" name="seed" id="seed" min="-1" max="2147483647" value="42"><button type="button" id="random-seed" class="icon-button" aria-label="สุ่ม Seed" title="สุ่ม Seed">{{icon('random')}}</button></div></div><p class="help">ใช้ Seed เดิมเพื่อทำซ้ำการตั้งค่า หรือใส่ -1 เพื่อสุ่ม</p></div></details>
+</div>
+<div class="submit-area"><button type="submit" class="primary render-button" id="start" aria-busy="false">{{icon('play')}}<span id="start-label">สร้างผลงาน • 960×544</span></button><div id="error" class="error-box" role="alert" hidden></div></div>
+</form>
+</aside>
+<section class="history-panel" aria-labelledby="history-title"><div class="history-toolbar"><h2 class="history-title" id="history-title">ประวัติการเจน <span class="count" id="history-count">0</span></h2><div class="history-actions"><span class="shortcut">Ctrl + Enter</span><button type="button" class="icon-button" id="refresh-history" aria-label="อัปเดตประวัติ" title="อัปเดตประวัติ">{{icon('refresh')}}</button></div></div>
+<div class="history-content"><div class="empty-state" id="empty-state"><div>{{icon('film')}}<p>ผลงานที่สร้างเสร็จจะแสดงตรงนี้ ล่าสุดอยู่บนสุด</p><span class="shortcut">Ctrl + Enter to render</span></div></div><div class="history-grid" id="history-grid"></div></div>
+<div class="history-status" id="status-line"><span class="dot"></span><span id="status" role="status" aria-live="polite">พร้อมรับงาน</span><span class="save-note">บันทึกใน Google Drive อัตโนมัติ</span></div></section>
+</main>
+<dialog id="system-dialog" aria-labelledby="system-title"><div class="dialog-head"><h2 id="system-title">ความพร้อมของ Colab</h2><button type="button" class="icon-button" data-close aria-label="ปิด">{{icon('close')}}</button></div><dl class="info-list"><div><dt>การ์ดจอ</dt><dd>{{gpu}}</dd></div><div><dt>VRAM</dt><dd>{{vram_gb}} GB</dd></div><div><dt>Compute capability</dt><dd>SM {{cc}}</dd></div><div><dt>NVIDIA driver</dt><dd>{{driver}}</dd></div><div><dt>เอนจิน</dt><dd>tela {{engine_tag}} · Linux</dd></div><div><dt>รันไทม์</dt><dd>Google Colab</dd></div></dl><p class="dialog-note">ใช้ GPU ของรันไทม์ Colab ลิงก์หน้าโปรแกรมจะหยุดทำงานเมื่อรันไทม์ถูกตัดการเชื่อมต่อ ผลงานที่บันทึกลง Drive แล้วยังคงอยู่</p></dialog>
+<dialog id="models-dialog" aria-labelledby="models-title"><div class="dialog-head"><h2 id="models-title">โมเดลของโหมดนี้</h2><button type="button" class="icon-button" data-close aria-label="ปิด">{{icon('close')}}</button></div><p id="models-summary" class="dialog-note">กำลังตรวจไฟล์…</p><ul class="model-list" id="model-list"></ul><p class="dialog-note">อ่านจาก {{models}} และแคช MyDrive/LocalFlow/models<br>{% if download_missing %}เมื่อกดสร้าง จะดาวน์โหลดเฉพาะไฟล์ที่ขาดลง Drive แล้วคัดลอกเข้า Colab{% else %}ปิดการดาวน์โหลดอัตโนมัติอยู่ ให้เตรียมไฟล์ที่ขาดใน Drive ก่อนกดสร้าง{% endif %}</p><button type="button" class="primary" id="recheck-models">ตรวจไฟล์อีกครั้ง</button></dialog>
+<dialog id="settings-dialog" aria-labelledby="settings-title"><div class="dialog-head"><h2 id="settings-title">ตั้งค่าระบบ</h2><button type="button" class="icon-button" data-close aria-label="ปิด">{{icon('close')}}</button></div><dl class="info-list"><div><dt>โมเดลจาก Drive</dt><dd>{{models}}</dd></div><div><dt>เก็บผลงาน</dt><dd>MyDrive/LocalFlow/outputs</dd></div><div><dt>ดาวน์โหลดโมเดลที่ขาด</dt><dd>{{'เปิด' if download_missing else 'ปิด'}}</dd></div><div><dt>ขนาดอัปโหลดรวม</dt><dd>ไม่เกิน 90 MiB ต่องาน</dd></div><div><dt>ประวัติในหน้านี้</dt><dd>เฉพาะรันไทม์ปัจจุบัน</dd></div></dl><p class="dialog-note">เปลี่ยนโฟลเดอร์โมเดลและการดาวน์โหลดอัตโนมัติได้ในแบบฟอร์มเซลล์ Colab แล้วรันเซลล์ใหม่หลังงานปัจจุบันเสร็จ</p><details><summary>ข้อมูลรุ่นและพอร์ต</summary><p class="dialog-note">{{release_status}}<br>รุ่นบนเว็บไซต์: {{site_label}}<br>หน้าเว็บพอร์ตอ้างอิงแอป Windows v{{baseline}} ตัวเลือกบางส่วนต่างกันตามความสามารถที่พอร์ตไว้</p></details></dialog>
+<dialog id="features-dialog" aria-labelledby="features-title"><div class="dialog-head"><h2 id="features-title">Character Swap</h2><button type="button" class="icon-button" data-close aria-label="ปิด">{{icon('close')}}</button></div><p class="dialog-note">Character Swap และ AI Agent/MCP ยังไม่มีในพอร์ต Colab นี้ ใช้งานได้เฉพาะโหมด Reference, First/Last, Image, Upscale, Avatar และ Text ที่อยู่ในแถบด้านบน</p></dialog>
+<dialog id="enhance-settings-dialog" aria-labelledby="enhance-settings-title"><div class="dialog-head"><h2 id="enhance-settings-title">โมเดล Enhance Prompt</h2><button type="button" class="icon-button" data-close aria-label="ปิด">{{icon('close')}}</button></div>
+<p class="dialog-note">ใช้ Gemma 4 E4B FP8 ที่มีอยู่ใน text_encoders เพื่อปรับข้อความบน GPU ของ Colab ไม่ต้องใช้ API key และไม่ส่งข้อความไปบริการ AI ภายนอก</p>
+<dl class="info-list"><div><dt>โมเดล</dt><dd>gemma4_e4b_it_fp8_scaled</dd></div><div><dt>สถานะ</dt><dd id="prompt-model-status">กำลังตรวจไฟล์…</dd></div></dl><p class="dialog-note" id="prompt-model-path"></p>
+<p class="dialog-note">ครั้งแรกจะติดตั้งตัวโหลด FP8 และคัดลอกโมเดลจาก Drive เข้า Colab โดยไม่ดาวน์โหลดน้ำหนักใหม่ ใช้ GPU ทีละงานร่วมกับการสร้างผลงาน และคืนหน่วยความจำ GPU เมื่อปรับข้อความเสร็จ ฟังก์ชันนี้ปรับเฉพาะข้อความ ยังไม่วิเคราะห์ภาพหรือเสียงที่อัปโหลด</p><button type="button" class="primary" id="recheck-prompt-model">ตรวจไฟล์อีกครั้ง</button></dialog>
+<dialog id="enhance-result-dialog" aria-labelledby="enhance-result-title"><div class="dialog-head"><h2 id="enhance-result-title">ตรวจทาน Prompt ที่ AI ปรับ</h2><button type="button" class="icon-button" data-close aria-label="ปิด">{{icon('close')}}</button></div><p class="dialog-note" id="enhance-result-model"></p><label class="enhance-preview-label" for="original-preview">ข้อความเดิม</label><textarea id="original-preview" readonly></textarea><label class="enhance-preview-label" for="enhanced-preview">ข้อความที่ AI ปรับ</label><textarea id="enhanced-preview" readonly></textarea><p class="dialog-note" id="enhance-result-hint"></p><div class="dialog-actions"><button type="button" class="secondary" data-close>เก็บข้อความเดิม</button><button type="button" class="primary" id="apply-enhance">ใช้ Prompt นี้</button></div></dialog>
+<script>
+const $ = selector => document.querySelector(selector);
+const form = $('#studio-form'), mode = $('#mode'), start = $('#start'), size = $('#size'), scale = $('#scale');
+const artwork = {{ui_assets|tojson}};
+const config = {
+  Ref2VA: {title:'REF2VA · อ้างอิง', art:artwork.video, prompt:{{examples['Ref2VA']|tojson}}},
+  FL2VA: {title:'FL2VA · เฟรมแรก-ท้าย', art:artwork.video, prompt:{{examples['FL2VA']|tojson}}},
+  Image: {title:'IMAGE · สร้างภาพ', art:artwork.image, prompt:{{examples['Image']|tojson}}},
+  Upscale: {title:'UPSCALE · ขยายภาพ', art:artwork.upscale, prompt:''},
+  'Talking Avatar': {title:'TALKING AVATAR', art:artwork.image, prompt:{{examples['Talking Avatar']|tojson}}},
+  T2VA: {title:'TEXT · สร้างวิดีโอ', art:artwork.video, prompt:{{examples['T2VA']|tojson}}}
+};
+const tabs = [...document.querySelectorAll('[role=tab]')];
+let busy = false, submitting = false, historyPending = false, historyTimer, modelRequest = 0;
+let enhancing=false, enhanceCandidate=null, lastEnhancement=null, activeEnhancement=null, enhanceTimer, enhancePolling=false;
+const enhanceTaskKey='localflow-enhance:'+location.host;
+const cards = new Map(), previews = new Map();
+function report(message='') { $('#error').textContent=message; $('#error').hidden=!message; }
+function updateButton() { start.disabled=busy||submitting||enhancing; start.setAttribute('aria-busy', String(start.disabled)); $('#start-label').textContent=busy||submitting?'กำลังสร้างผลงาน…':enhancing?'กำลังปรับ Prompt…':mode.value==='Upscale'?'ขยายผลงาน • '+scale.value+'×':'สร้างผลงาน • '+size.value.replace('x','×');updateEnhanceControls(); }
+function updateDimensions() { const ratio=size.value==='544x960'?'544x960':size.value==='768x768'?'768x768':'960x544'; document.querySelectorAll('[data-size]').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.size===ratio))); updateButton(); }
+function selectMode(value) {
+  mode.value=value; const current=config[value];
+  tabs.forEach(tab=>{const selected=tab.dataset.mode===value;tab.setAttribute('aria-selected',String(selected));tab.tabIndex=selected?0:-1;if(selected)$('#creation-panel').setAttribute('aria-labelledby',tab.id);});
+  document.querySelectorAll('[data-for]').forEach(el=>{ el.hidden=!el.dataset.for.split(',').includes(value); });
+  form.querySelectorAll('input,select,textarea,button').forEach(input=>{input.disabled=Boolean(input.closest('[hidden]'));});
+  document.querySelectorAll('.file-input').forEach(input=>{input.required=!input.disabled&&['reference','voice','media'].includes(input.id);});
+  $('#mode-title').textContent=current.title; $('#mode-art').src=current.art;
+  $('#prompt').placeholder=current.prompt; $('#quality-label').textContent=['T2VA','FL2VA'].includes(value)?'Turbo · 8 steps':'Draft · 4 steps';
+  $('#audio-label').textContent=value==='Talking Avatar'?'ไฟล์เสียงพูดที่อัปโหลด':'Auto · สร้างเสียงให้';
+  report(); updateDimensions(); updateEnhanceControls(); loadModels();
+}
+tabs.forEach((tab,index)=>{tab.addEventListener('click',()=>selectMode(tab.dataset.mode));tab.addEventListener('keydown',event=>{let next;if(event.key==='ArrowRight')next=(index+1)%tabs.length;else if(event.key==='ArrowLeft')next=(index+tabs.length-1)%tabs.length;else if(event.key==='Home')next=0;else if(event.key==='End')next=tabs.length-1;else return;event.preventDefault();tabs[next].focus();selectMode(tabs[next].dataset.mode);});});
+document.querySelectorAll('[data-size]').forEach(button=>button.addEventListener('click',()=>{size.value=button.dataset.size;updateDimensions();}));
+size.addEventListener('change',updateDimensions);
+document.querySelectorAll('[data-scale]').forEach(button=>button.addEventListener('click',()=>{scale.value=button.dataset.scale;document.querySelectorAll('[data-scale]').forEach(b=>b.setAttribute('aria-pressed',String(b===button)));updateButton();loadModels();}));
+$('#example-prompt').addEventListener('click',()=>{$('#prompt').value=config[mode.value].prompt;$('#prompt').focus();updateEnhanceControls();});
+$('#insert-picture').addEventListener('click',()=>{const field=$('#prompt');field.setRangeText('<Picture 1>',field.selectionStart,field.selectionEnd,'end');field.focus();updateEnhanceControls();});
+$('#random-seed').addEventListener('click',()=>{$('#seed').value=Math.floor(Math.random()*2147483648);});
+function showFile(input) {
+  const card=input.closest('.file-card'), preview=card.querySelector('.file-preview');
+  if(previews.has(input.id)){URL.revokeObjectURL(previews.get(input.id));previews.delete(input.id);}preview.replaceChildren();
+  const file=input.files[0];preview.hidden=!file;card.querySelector('.file-name').textContent=file?file.name:'เลือกไฟล์ · หรือลากไฟล์มาวางที่นี่';
+  if(!file)return;
+  const extension='.'+file.name.split('.').pop().toLowerCase();
+  if(!input.accept.split(',').includes(extension)){input.value='';showFile(input);report('ชนิดไฟล์ไม่ถูกต้อง รองรับ '+input.accept);return;}
+  const url=URL.createObjectURL(file);previews.set(input.id,url);
+  const media=document.createElement(['.png','.jpg','.jpeg'].includes(extension)?'img':extension==='.mp4'?'video':'audio');media.src=url;
+  if(media.tagName==='IMG')media.alt=file.name;else {media.controls=true;media.preload='metadata';}preview.append(media);
+  const clear=document.createElement('button');clear.type='button';clear.className='clear-file';clear.textContent='×';clear.setAttribute('aria-label','ลบไฟล์ '+file.name);clear.addEventListener('click',()=>{input.value='';showFile(input);input.focus();});preview.append(clear);report();
+}
+document.querySelectorAll('.file-input').forEach(input=>{
+  input.addEventListener('change',()=>showFile(input));const zone=input.closest('.file-card').querySelector('.dropzone');
+  zone.addEventListener('keydown',event=>{if(event.key==='Enter'||event.key===' '){event.preventDefault();input.click();}});
+  zone.addEventListener('dragover',event=>{event.preventDefault();zone.classList.add('dragging');});zone.addEventListener('dragleave',()=>zone.classList.remove('dragging'));
+  zone.addEventListener('drop',event=>{event.preventDefault();zone.classList.remove('dragging');if(event.dataTransfer.files.length!==1){report('เลือกหนึ่งไฟล์ต่อช่องอัปโหลด');return;}input.files=event.dataTransfer.files;showFile(input);});
+});
+document.addEventListener('dragover',event=>{if(event.dataTransfer.types.includes('Files'))event.preventDefault();});document.addEventListener('drop',event=>{if(event.dataTransfer.types.includes('Files'))event.preventDefault();});
+function openDialog(id) {const dialog=document.getElementById(id);document.querySelectorAll('dialog[open]').forEach(other=>{if(other!==dialog)other.close();});if(!dialog.open)dialog.showModal();if(id==='models-dialog')loadModels();if(id==='enhance-settings-dialog')loadPromptModel();}
+document.querySelectorAll('[data-dialog]').forEach(button=>button.addEventListener('click',()=>openDialog(button.dataset.dialog)));
+document.querySelectorAll('[data-close]').forEach(button=>button.addEventListener('click',()=>button.closest('dialog').close()));
+document.querySelectorAll('dialog').forEach(dialog=>dialog.addEventListener('click',event=>{if(event.target===dialog){const rect=dialog.getBoundingClientRect();if(event.clientX<rect.left||event.clientX>rect.right||event.clientY<rect.top||event.clientY>rect.bottom)dialog.close();}}));
+async function requestJSON(url, options={}) {
+  const response=await fetch(url,{cache:'no-store',...options});
+  if(response.status===401){const error=Error('เซสชันหมดอายุ กรุณารีเฟรชหน้าแล้วเข้าสู่ระบบใหม่');error.status=401;throw error;}
+  const data=await response.json().catch(()=>{throw Error('ติดต่อ Colab ไม่สำเร็จ กรุณาตรวจว่ารันไทม์ยังทำงานอยู่');});
+  if(!response.ok){const error=Error(data.message||'คำขอไม่สำเร็จ กรุณาลองอีกครั้ง');error.status=response.status;throw error;}return data;
+}
+function enhanceNote(message='',error=false) { $('#enhance-note').textContent=message;$('#enhance-note').classList.toggle('error',error); }
+function updateEnhanceControls() {
+  const button=$('#enhance-prompt');button.disabled=enhancing||busy||submitting||mode.value==='Upscale';button.setAttribute('aria-busy',String(enhancing));button.textContent=enhancing?'กำลังปรับ…':'✧ Enhance Prompt';
+  const undo=$('#undo-enhance');undo.hidden=!(lastEnhancement&&mode.value===lastEnhancement.mode&&$('#prompt').value===lastEnhancement.after);undo.disabled=undo.hidden;
+  if(enhanceCandidate){const current=mode.value===enhanceCandidate.mode&&$('#prompt').value===enhanceCandidate.before;$('#apply-enhance').disabled=!current;$('#enhance-result-hint').textContent=current?'ตรวจทานก่อนกดใช้ ข้อความเดิมจะยังอยู่จนกว่าคุณจะเลือกใช้ Prompt นี้':'ข้อความเดิมหรือโหมดเปลี่ยนไประหว่างรอ AI จึงไม่แทนที่อัตโนมัติ คุณยังเลือกคัดลอกข้อความจากช่องผลลัพธ์ได้';}
+}
+$('#prompt').addEventListener('input',updateEnhanceControls);
+async function loadPromptModel() {
+  $('#prompt-model-status').textContent='กำลังตรวจไฟล์…';
+  try {const data=await requestJSON('prompt-model');$('#prompt-model-status').textContent=data.available?'พบไฟล์โมเดลแล้ว':'ไม่พบไฟล์โมเดล';$('#prompt-model-path').textContent=data.path;}
+  catch(error){$('#prompt-model-status').textContent=error.message;}
+}
+$('#recheck-prompt-model').addEventListener('click',loadPromptModel);
+function storeEnhanceTask(task) {try{if(task)sessionStorage.setItem(enhanceTaskKey,JSON.stringify(task));else sessionStorage.removeItem(enhanceTaskKey);}catch(error){/* Background work still completes if storage is unavailable. */}}
+function finishEnhanceTask() {activeEnhancement=null;enhancing=false;clearTimeout(enhanceTimer);storeEnhanceTask(null);updateButton();}
+async function pollEnhancement() {
+  if(enhancePolling||!activeEnhancement)return;enhancePolling=true;clearTimeout(enhanceTimer);
+  try {const data=await requestJSON('enhance-prompt/'+activeEnhancement.id);
+    if(data.state==='working'){enhanceNote(data.message);enhanceTimer=setTimeout(pollEnhancement,1500);return;}
+    if(data.state==='error'){finishEnhanceTask();enhanceNote(data.message,true);return;}
+    if(data.state!=='done'||typeof data.prompt!=='string'||!data.prompt.trim()||data.prompt.length>12000){finishEnhanceTask();enhanceNote('Gemma ส่งข้อความที่ไม่ถูกต้องกลับมา ข้อความเดิมยังอยู่',true);return;}
+    enhanceCandidate={before:activeEnhancement.before,after:data.prompt,mode:activeEnhancement.mode,model:data.model};$('#original-preview').value=enhanceCandidate.before;$('#enhanced-preview').value=data.prompt;$('#enhance-result-model').textContent='Colab GPU · '+data.model;finishEnhanceTask();enhanceNote('Gemma ปรับข้อความแล้ว · ตรวจทานก่อนเลือกใช้');updateEnhanceControls();openDialog('enhance-result-dialog');
+  }catch(error){enhanceNote(error.message+' · ข้อความเดิมยังอยู่',true);if(error.status===401||error.status===404)finishEnhanceTask();else enhanceTimer=setTimeout(pollEnhancement,3000);}
+  finally{enhancePolling=false;}
+}
+$('#enhance-prompt').addEventListener('click',async()=>{
+  if(enhancing||busy||submitting)return;const before=$('#prompt').value,selectedMode=mode.value;
+  if(!before.trim()){enhanceNote('ใส่ข้อความ Prompt ที่ต้องการปรับก่อนครับ',true);$('#prompt').focus();return;}
+  enhancing=true;updateButton();enhanceNote('กำลังเตรียม Gemma จาก text_encoders…');
+  try {const data=await requestJSON('enhance-prompt',{method:'POST',headers:{'Content-Type':'application/json','X-CSRF-Token':form.elements.csrf.value},body:JSON.stringify({prompt:before,mode:selectedMode})});
+    if(typeof data.id!=='string')throw Error('เริ่มงานปรับ Prompt ไม่สำเร็จ');activeEnhancement={id:data.id,before,mode:selectedMode};storeEnhanceTask(activeEnhancement);pollEnhancement();
+  }catch(error){finishEnhanceTask();enhanceNote(error.message,true);}
+});
+$('#apply-enhance').addEventListener('click',()=>{
+  if(!enhanceCandidate||mode.value!==enhanceCandidate.mode||$('#prompt').value!==enhanceCandidate.before){updateEnhanceControls();return;}
+  lastEnhancement=enhanceCandidate;$('#prompt').value=enhanceCandidate.after;$('#enhance-result-dialog').close();enhanceNote('ใช้ Prompt ที่ปรับแล้ว · '+enhanceCandidate.model);enhanceCandidate=null;updateEnhanceControls();$('#prompt').focus();
+});
+$('#undo-enhance').addEventListener('click',()=>{if(lastEnhancement&&mode.value===lastEnhancement.mode&&$('#prompt').value===lastEnhancement.after){$('#prompt').value=lastEnhancement.before;lastEnhancement=null;enhanceNote('คืนข้อความเดิมแล้ว');updateEnhanceControls();}});
+async function loadModels() {
+  const version=++modelRequest;$('#model-message').textContent='กำลังตรวจโมเดลใน Drive…';$('#model-notice').classList.remove('ready');$('#models-summary').textContent='กำลังตรวจไฟล์…';$('#model-list').replaceChildren();
+  try {
+    const data=await requestJSON('studio-info?'+new URLSearchParams({mode:mode.value,scale:scale.value}));if(version!==modelRequest)return;
+    $('#model-message').textContent=data.missing?`ยังขาดโมเดล ${data.missing} ไฟล์ (~${data.missing_gb} GB) · ${data.download_missing?'จัดเตรียมเมื่อกดสร้าง':'กรุณาเตรียมไฟล์ใน Drive'}`:'พบโมเดลครบแล้ว · พร้อมจัดเตรียมจาก Google Drive';
+    $('#model-notice').classList.toggle('ready',!data.missing);$('#models-summary').textContent=`${config[mode.value].title} · ${data.files.length} ไฟล์ รวม ${data.total_gb} GB`;
+    for(const file of data.files){const row=document.createElement('li'),name=document.createElement('span'),detail=document.createElement('small'),state=document.createElement('span');name.className='model-file';name.textContent=file.name;detail.textContent=file.gb+' GB';name.append(detail);state.textContent=file.available?'พร้อมใช้':'ยังขาด';state.className='model-state'+(file.available?' available':'');row.append(name,state);$('#model-list').append(row);}
+  } catch(error){if(version!==modelRequest)return;$('#model-message').textContent='ตรวจสถานะโมเดลไม่สำเร็จ · กดดูไฟล์เพื่อลองใหม่';$('#models-summary').textContent=error.message;}
+}
+$('#recheck-models').addEventListener('click',loadModels);
+function element(tag,className,text) {const item=document.createElement(tag);if(className)item.className=className;if(text!==undefined)item.textContent=text;return item;}
+function drawJob(job) {
+  let card=cards.get(job.id);if(!card){card=element('article','job-card');card.dataset.id=job.id;cards.set(job.id,card);$('#history-grid').prepend(card);}
+  if(card.dataset.state===job.state){const message=card.querySelector('.job-message');if(message)message.textContent=job.message;return;}card.dataset.state=job.state;card.replaceChildren();
+  if(job.state==='done'){const media=element(job.ext==='.png'?'img':'video','result-media');media.src=job.url;if(media.tagName==='IMG'){media.alt='ผลงาน '+(job.mode||'');media.loading='lazy';}else{media.controls=true;media.preload='metadata';}card.append(media);}
+  const body=element('div','job-body'),heading=element('div','job-heading');heading.append(element('strong','',config[job.mode]?.title||'ผลงาน'),element('span','job-badge',{working:'กำลังสร้าง',done:'เสร็จแล้ว',error:'ไม่สำเร็จ'}[job.state]||job.state));body.append(heading);
+  const time=job.created?new Date(job.created*1000).toLocaleTimeString('th-TH',{hour:'2-digit',minute:'2-digit'}):'';body.append(element('p','job-details',[job.size?.replace('x','×'),job.seed!==undefined?'Seed '+job.seed:'',time].filter(Boolean).join(' · ')));
+  if(job.state==='working')body.append(element('div','progress-track'));
+  body.append(element('p','job-message',job.message));
+  if(job.prompt){const details=element('details','job-prompt');details.append(element('summary','','Prompt'),element('p','',job.prompt));body.append(details);}
+  if(job.state==='done'){const link=element('a','download-link','↓ ดาวน์โหลดผลงาน');link.href=job.url+'?download=1';body.append(link);}card.append(body);
+}
+async function refreshHistory() {
+  if(historyPending)return;clearTimeout(historyTimer);historyPending=true;
+  try {const data=await requestJSON('jobs');for(const job of data.jobs)drawJob(job);$('#empty-state').hidden=Boolean(data.jobs.length);$('#history-count').textContent=data.jobs.length;
+    const active=data.jobs.find(job=>job.state==='working');busy=Boolean(active);$('#status').textContent=active?active.message:'พร้อมรับงาน';$('#status-line').classList.toggle('busy',busy);updateButton();
+  }catch(error){report(error.message);}finally{historyPending=false;historyTimer=setTimeout(refreshHistory,2500);}
+}
+$('#refresh-history').addEventListener('click',refreshHistory);
+form.addEventListener('submit',async event=>{
+  event.preventDefault();if(busy||submitting||enhancing)return;report();
+  const inputs=[...form.querySelectorAll('.file-input:not(:disabled)')];if(inputs.reduce((bytes,input)=>bytes+(input.files[0]?.size||0),0)>90*1024**2){report('ไฟล์อัปโหลดรวมกันต้องไม่เกิน 90 MiB');return;}
+  if(mode.value==='FL2VA'&&!$('#first').files.length&&!$('#last').files.length){report('เลือกภาพเฟรมแรกหรือเฟรมจบอย่างน้อยหนึ่งภาพ');$('#first').focus();return;}
+  submitting=true;updateButton();$('#status').textContent='กำลังส่งงาน…';
+  try {await requestJSON(form.action,{method:'POST',body:new FormData(form)});busy=true;await refreshHistory();}
+  catch(error){report(error.message);$('#status').textContent='ส่งงานไม่สำเร็จ';}
+  finally{submitting=false;updateButton();}
+});
+document.addEventListener('keydown',event=>{if((event.ctrlKey||event.metaKey)&&event.key==='Enter'&&!document.querySelector('dialog[open]')){event.preventDefault();if(!start.disabled)form.requestSubmit();}});
+selectMode('Ref2VA');refreshHistory();
+try {const saved=JSON.parse(sessionStorage.getItem(enhanceTaskKey)||'null');if(saved&&typeof saved.id==='string'&&typeof saved.before==='string'&&config[saved.mode]){activeEnhancement=saved;enhancing=true;selectMode(saved.mode);$('#prompt').value=saved.before;updateButton();pollEnhancement();}}catch(error){storeEnhanceTask(null);}
+</script>
+{% endif %}
+</body>
+</html>
